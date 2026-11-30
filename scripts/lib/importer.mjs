@@ -1,0 +1,39 @@
+/** Shared helpers for bringing real portfolio images into src/assets/projects. */
+import { existsSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+
+export const ALIASES = {
+  'talent-tree-hrm': ['talenttree'],
+  ezelogs: ['ezelog'],
+  revdsm: ['revdsm'],
+  'lift-buddy': ['liftbuddy'],
+  'golden-ops': ['goldenops'],
+  'shl-london': ['shllondon', 'shl'],
+  'onkel-enno': ['onkelenno', 'enno', 'vending'],
+  'your-inner-voice': ['yourinnervoice', 'innervoice'],
+  tecaudex: ['tecaudex'],
+  neighbor: ['neighbor', 'vegasguide'],
+  obm: ['obm'],
+  'deal-asan': ['dealasan'],
+  artistry: ['artistry'],
+  opul: ['opul', 'bankinglanding', 'bankingcard'],
+};
+
+export function matchSlug(name) {
+  const words = name.toLowerCase().split(/[^a-z0-9]+/);
+  const joined = words.join('');
+  return Object.keys(ALIASES).find((slug) =>
+    // Very short aliases must be a whole word, so they cannot match inside another one.
+    ALIASES[slug].some((alias) => (alias.length < 6 ? words.includes(alias) : joined.includes(alias))),
+  );
+}
+
+/** First image becomes the cover, later ones are numbered. Existing files are never overwritten. */
+export function nextFileName(root, slug, extension) {
+  const dir = join(root, slug);
+  const taken = new Set((existsSync(dir) ? readdirSync(dir) : []).map((f) => f.replace(/\.\w+$/, '').toLowerCase()));
+  if (!taken.has('cover')) return join(dir, `cover.${extension}`);
+  let n = 1;
+  while (taken.has(String(n).padStart(2, '0'))) n += 1;
+  return join(dir, `${String(n).padStart(2, '0')}.${extension}`);
+}

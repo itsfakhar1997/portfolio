@@ -1,0 +1,105 @@
+/* Alternative themes. Dark is the default defined in tokens.css. Loaded last. */
+
+/* ---------- Light ---------- */
+:root[data-theme='light'] {
+  --bg: #f5f1e8;
+  --bg-raised: #fbf8f1;
+  --surface: #fffdf9;
+  --surface-hover: #f1ebde;
+  --border: rgba(38, 30, 18, 0.13);
+  --border-strong: rgba(38, 30, 18, 0.28);
+  --text: #1c1812;
+  --text-muted: #4d463b;
+  --text-subtle: #6a6256;
+  --accent: #7a5a1c;
+  --accent-2: #a5440c;
+  --accent-contrast: #fffaf0;
+  --line: 122, 90, 28;
+  --tint-s: 55%;
+  --tint-l: 90%;
+  --ink-s: 62%;
+  --ink-l: 29%;
+  --glow-l: 86%;
+  --card-base: #fffdf9;
+  --shadow: 0 20px 50px -26px rgba(60, 45, 20, 0.35);
+  color-scheme: light;
+}
+[data-theme='light'] .hero__sky { filter: grayscale(1) brightness(1.15) contrast(.9); opacity: calc(.3 - var(--exit, 0) * .35); }
+[data-theme='light'] .hero__word--3 { text-shadow: 0 0 28px rgba(245, 241, 232, .85); }
+[data-theme='light'] .backdrop span { filter: invert(1); }
+/* Text over the photograph stays light on a dark scrim in this theme too. */
+
+/* ---------- High contrast ---------- */
+:root[data-theme='contrast'] {
+  --bg: #000;
+  --bg-raised: #000;
+  --surface: #000;
+  --surface-hover: #1a1a1a;
+  --border: #8f8f8f;
+  --border-strong: #fff;
+  --text: #fff;
+  --text-muted: #fff;
+  --text-subtle: #e8e8e8;
+  --accent: #ffd800;
+  --accent-2: #ffd800;
+  --accent-contrast: #000;
+  --line: 255, 216, 0;
+  --tint-s: 0%;
+  --tint-l: 0%;
+  --ink-s: 100%;
+  --ink-l: 82%;
+  --glow-l: 0%;
+  --card-base: #000;
+  --shadow: none;
+  color-scheme: dark;
+}
+[data-theme='contrast'] .backdrop, [data-theme='contrast'] .hero__sky, [data-theme='contrast'] .hero__glow, [data-theme='contrast'] .statement__floats { display: none; }
+[data-theme='contrast'] .header, [data-theme='contrast'] .dock { background: #000; backdrop-filter: none; }
+[data-theme='contrast'] .hero__word--2 b { -webkit-text-stroke-width: 2.5px; }
+[data-theme='contrast'] .hero__word--3 { text-shadow: 0 0 6px #000, 0 0 18px #000; }
+[data-theme='contrast'] .statement__text span { opacity: 1; }
+[data-theme='contrast'] .about figure img { filter: none; }
+[data-theme='contrast'] .skill__card, [data-theme='contrast'] .show { border: 2px solid #fff; background: #000; animation: none; }
+[data-theme='contrast'] .skill__lists li > span, [data-theme='contrast'] .tags li { border-color: #fff; color: #fff; }
+[data-theme='contrast'] .skill__lists li > span:hover { background: var(--accent); color: #000; }
+[data-theme='contrast'] .contact { background: none; }
+[data-theme='contrast'] :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+[data-theme='contrast'] p a, [data-theme='contrast'] .footer a, [data-theme='contrast'] .resume__item a { text-decoration: underline; }
+
+/* ---------- Floating switcher: a vertical list, centred on the right edge ---------- */
+.themes { position: fixed; z-index: 56; right: 10px; top: 50%; translate: 0 -50%; display: flex; flex-direction: column; gap: 14px; }
+.themes__item { position: relative; display: block; animation: theme-float 3.6s ease-in-out infinite; }
+.themes__item:nth-child(2) { animation-delay: -1.2s; }
+.themes__item:nth-child(3) { animation-delay: -2.4s; }
+/* Hold still while someone is aiming at an icon. */
+.themes:hover .themes__item, .themes:focus-within .themes__item { animation-play-state: paused; }
+.themes button { display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border: 1px solid var(--border-strong); border-radius: 50%; background: color-mix(in srgb, var(--surface) 88%, transparent); backdrop-filter: blur(14px); color: var(--text-muted); box-shadow: 0 14px 26px -10px rgba(0, 0, 0, .55), 0 3px 8px -3px rgba(0, 0, 0, .35); transition: translate .3s var(--ease), scale .3s var(--ease), background-color .25s, color .25s, border-color .25s, box-shadow .3s; }
+.themes button svg { transition: rotate .45s var(--ease); }
+.themes button:hover, .themes button:focus-visible { translate: -4px 0; scale: 1.1; color: var(--text); border-color: var(--accent); box-shadow: 0 20px 30px -12px rgba(0, 0, 0, .6); }
+.themes button:hover svg { rotate: 25deg; }
+.themes button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); box-shadow: 0 14px 28px -8px color-mix(in srgb, var(--accent) 65%, transparent); }
+
+/* The theme name slides out to the left of its icon. */
+.themes__tip { position: absolute; right: calc(100% + 16px); top: 50%; translate: 8px -50%; padding: 6px 11px; border-radius: 8px; background: var(--text); color: var(--bg); font: 600 .74rem var(--font-body); white-space: nowrap; pointer-events: none; opacity: 0; visibility: hidden; transition: opacity .2s, translate .3s var(--ease), visibility .2s; box-shadow: 0 10px 22px -10px rgba(0, 0, 0, .6); }
+.themes__tip::after { content: ''; position: absolute; left: 100%; top: calc(50% - 5px); border: 5px solid transparent; border-left-color: var(--text); }
+.themes button:hover + .themes__tip, .themes button:focus-visible + .themes__tip { opacity: 1; visibility: visible; translate: 0 -50%; }
+
+@keyframes theme-float { 50% { translate: 0 -6px; } }
+
+/* The new theme spreads out from the button that was pressed. */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: theme-spread .7s cubic-bezier(.65, 0, .35, 1); }
+@keyframes theme-spread { from { clip-path: circle(0 at var(--tx, 100%) var(--ty, 0)); } to { clip-path: circle(150% at var(--tx, 100%) var(--ty, 0)); } }
+
+/* Narrow screens have little side margin, so the icons are smaller and closer to the edge. */
+@media (max-width: 900px) {
+  .themes { right: 6px; gap: 10px; }
+  .themes button { width: 36px; height: 36px; }
+  .themes button svg { width: 17px; height: 17px; }
+}
+@media (max-width: 400px) {
+  .brand { gap: 8px; font-size: .78rem; letter-spacing: .12em; }
+  .brand img { width: 34px; height: 34px; }
+}
+@media (prefers-reduced-motion: reduce) { .themes__item { animation: none; } }
+@media print { .themes { display: none; } }

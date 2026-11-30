@@ -1,0 +1,36 @@
+/* Client inquiry form */
+.inquiry { display: grid; gap: 14px; padding: 14px clamp(16px, 2.4vw, 24px) clamp(16px, 2.4vw, 24px); }
+.inquiry__hint { color: var(--text-subtle); font-size: .78rem; }
+.inquiry__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+
+.field { position: relative; display: grid; gap: 5px; align-content: start; }
+.field label { font: 600 .82rem var(--font-body); color: var(--text); }
+.field b { color: var(--accent-2); }
+.field small { margin-left: 4px; color: var(--text-subtle); font-size: .72rem; font-weight: 400; }
+.field input, .field textarea { width: 100%; min-height: 40px; padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: 10px; background: color-mix(in srgb, var(--bg) 72%, transparent); color: var(--text); font: 400 .92rem var(--font-body); transition: border-color .2s, box-shadow .2s; }
+.field textarea { resize: vertical; min-height: 84px; line-height: 1.5; }
+.field input::placeholder, .field textarea::placeholder { color: var(--text-subtle); }
+.field input:hover, .field textarea:hover { border-color: var(--text-subtle); }
+.field input:focus-visible, .field textarea:focus-visible { outline: 0; border-color: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); }
+.field [aria-invalid='true'] { border-color: var(--accent-2); }
+.field__count { justify-self: end; color: var(--text-subtle); font: 500 .68rem var(--font-mono); }
+.field__error { color: var(--accent-2); font-size: .82rem; font-weight: 500; }
+
+.inquiry__trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.inquiry .actions { justify-content: center; margin-top: 0; }
+.inquiry .actions .btn { min-width: 200px; min-height: 42px; font-size: .88rem; }
+.inquiry__notice { margin-top: -6px; color: var(--accent-2); font-size: .9rem; text-align: center; }
+.inquiry__notice:empty { display: none; }
+.inquiry__notice--sent, .inquiry__notice--activation { padding: 14px 16px; border: 1px solid var(--accent); border-radius: 12px; color: var(--text); }
+
+/* Keep the cursor's name tag from covering what is being typed. */
+body:has(.inquiry:hover) .guide__tag { opacity: 0; }
+
+:root[data-theme='contrast'] .contact__card { border-width: 2px; background: #000; }
+:root[data-theme='contrast'] .field input, :root[data-theme='contrast'] .field textarea { border-width: 2px; background: #000; }
+
+@media (max-width: 620px) {
+  .inquiry__row { grid-template-columns: minmax(0, 1fr); }
+  .inquiry .actions .btn { width: 100%; }
+  .field input, .field textarea { font-size: 1rem; }
+}

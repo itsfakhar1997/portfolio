@@ -1,0 +1,92 @@
+import { Link, useParams } from 'react-router-dom';
+import { getBehanceLink, getProjectDetail } from '@application/use-cases/projects';
+import type { CaseStudy } from '@domain/entities/Project';
+import { hueStyle } from '../components/project/art/ProjectArt';
+import { ProjectCover } from '../components/project/ProjectCover';
+import { Button } from '../components/ui/Button';
+import { Icon } from '../components/ui/Icon';
+import { Reveal } from '../components/ui/Reveal';
+import { usePortfolio } from '../context/PortfolioContext';
+import { useDocumentTitle } from '../hooks/useDocumentTitle';
+import { useScrollProgress, viewProgress } from '../hooks/useScrollProgress';
+import { NotFoundPage } from './NotFoundPage';
+
+const STORY: { key: keyof CaseStudy; label: string }[] = [
+  { key: 'overview', label: 'Overview' },
+  { key: 'challenge', label: 'Challenge' },
+  { key: 'approach', label: 'Approach' },
+  { key: 'outcome', label: 'Outcome' },
+];
+
+export function ProjectPage() {
+  const { slug = '' } = useParams();
+  const repo = usePortfolio();
+  const detail = getProjectDetail(repo, slug);
+  const hero = useScrollProgress<HTMLDivElement>(viewProgress);
+  useDocumentTitle(detail?.project.name ?? 'Not found');
+
+  if (!detail) return <NotFoundPage />;
+  const { project, next } = detail;
+  const behance = getBehanceLink(repo, project);
+
+  return (
+    <article className="page project" key={project.slug} style={hueStyle(project.slug)}>
+      <div className="container">
+        <Link to="/work" className="back"><Icon name="arrowLeft" /> All work</Link>
+        <p className="eyebrow">{project.type}</p>
+        <h1>{project.name}</h1>
+        <p className="project__headline">{project.headline}</p>
+        <p className="page__intro">{project.summary}</p>
+
+        <div ref={hero} className="project__hero rise" style={{ animationDelay: '150ms' }}><ProjectCover project={project} eager /></div>
+        {!project.media.cover && <p className="project__note">The visual above is concept art made for this site, not a screenshot of the product.</p>}
+
+        <div className="project__body">
+          <aside>
+            <h2 className="label">Design focus</h2>
+            <ul className="bullets">{project.focus.map((item) => <li key={item}>{item}</li>)}</ul>
+          </aside>
+          <div>
+            {STORY.map(({ key, label }) => {
+              const text = project.caseStudy?.[key];
+              return text ? (
+                <section key={key} className="story">
+                  <h2>{label}</h2>
+                  <p>{text}</p>
+                </section>
+              ) : null;
+            })}
+            {behance && (
+              <section className="story">
+                <h2>Explore the design work</h2>
+                <p>
+                  {behance.direct
+                    ? `See the full ${project.name} project, with more screens and flows, on Behance.`
+                    : 'Browse more of my screens, flows and visual explorations on my Behance profile.'}
+                </p>
+                <div className="actions">
+                  <Button href={behance.url} icon="arrowUpRight">{behance.direct ? 'View on Behance' : 'My Behance profile'}</Button>
+                </div>
+              </section>
+            )}
+          </div>
+        </div>
+
+        {project.media.gallery.length > 0 && (
+          <div className="gallery">
+            {project.media.gallery.map((src, i) => (
+              <Reveal key={src}>
+                <img src={src} alt={`${project.name} screen ${i + 1}`} loading="lazy" />
+              </Reveal>
+            ))}
+          </div>
+        )}
+
+        <Link to={`/work/${next.slug}`} className="next">
+          <span><small>Next project</small>{next.name}</span>
+          <Icon name="arrowRight" size={28} />
+        </Link>
+      </div>
+    </article>
+  );
+}

@@ -1,0 +1,92 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { formatPeriod, getCurrentRole } from '../src/application/use-cases/career';
+import { filterProjects, getBehanceLink, getProjectDetail } from '../src/application/use-cases/projects';
+import { createStaticPortfolioRepository } from '../src/infrastructure/repositories/StaticPortfolioRepository';
+
+const repo = createStaticPortfolioRepository();
+
+describe('use cases', () => {
+  it('filters by category and keeps every project under "all"', () => {
+    const total = ['saas', 'enterprise', 'mobile'].reduce(
+      (sum, c) => sum + filterProjects(repo, c as 'saas').length, 0);
+    expect(total).toBe(filterProjects(repo, 'all').length);
+  });
+
+  it('wraps to the first project after the last, and rejects unknown slugs', () => {
+    const all = repo.getProjects();
+    expect(getProjectDetail(repo, all.at(-1)!.slug)?.next.slug).toBe(all[0].slug);
+    expect(getProjectDetail(repo, 'missing')).toBeUndefined();
+  });
+
+  it('finds the current role and formats periods', () => {
+    expect(getCurrentRole(repo)?.company).toBe('Preesoft');
+    expect(formatPeriod({ year: 2023, month: 4 })).toBe('Apr 2023 — Present');
+  });
+
+  it('has a unique slug and an image folder for each project', () => {
+    const slugs = repo.getProjects().map((p) => p.slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+    expect(readdirSync('src/assets/projects')).toEqual(expect.arrayContaining(slugs));
+  });
+});
+
+describe('project covers', () => {
+  it('never shows hidden projects, and every visible one has a real cover', () => {
+    for (const project of repo.getProjects()) {
+      expect(project.hidden, project.slug).toBeFalsy();
+      expect(project.media.cover, project.slug).toBeDefined();
+    }
+    expect(getProjectDetail(repo, 'golden-ops')).toBeUndefined();
+    expect(getProjectDetail(repo, 'tecaudex')).toBeUndefined();
+  });
+
+  it('feature only projects that have a real cover', () => {
+    for (const project of repo.getProjects().filter((p) => p.featured)) {
+      expect(readdirSync(`src/assets/projects/${project.slug}`), project.slug).toContain('cover.webp');
+    }
+  });
+});
+
+describe('behance links', () => {
+  it('opens a project page when it has one, otherwise the profile', () => {
+    for (const project of repo.getProjects()) {
+      const link = getBehanceLink(repo, project)!;
+      expect(link.direct, project.slug).toBe(Boolean(project.behanceUrl));
+      expect(link.url).toMatch(link.direct ? /behance\.net\/gallery\/\d+\/[\w-]+$/ : /behance\.net\/fakharabbas26$/);
+    }
+  });
+
+  it('uses each project link only once and offers no Figma link', () => {
+    const urls = repo.getProjects().flatMap((p) => p.behanceUrl ?? []);
+    expect(urls).toHaveLength(8);
+    expect(new Set(urls).size).toBe(8);
+    expect(JSON.stringify(repo.getProfile().socials)).not.toContain('figma.com');
+  });
+});
+
+describe('resume', () => {
+  it('is served by the site, with no external document link', () => {
+    const files = readdirSync('src', { recursive: true, encoding: 'utf8' }).filter((f) => /\.tsx?$/.test(f));
+    for (const file of files) expect(readFileSync(join('src', file), 'utf8')).not.toContain('drive.google.com');
+  });
+});
+
+describe('architecture boundaries', () => {
+  const sources = (dir: string) =>
+    readdirSync(dir, { recursive: true, encoding: 'utf8' })
+      .filter((file) => /\.tsx?$/.test(file))
+      .map((file) => readFileSync(join(dir, file), 'utf8'));
+
+  const rules: [string, RegExp][] = [
+    ['src/domain', /from ['"](react|.*(application|infrastructure|presentation|app)\/)/],
+    ['src/application', /from ['"](react|.*(infrastructure|presentation|@app)\/)/],
+    ['src/infrastructure', /from ['"](react|.*(presentation|@app)\/)/],
+    ['src/presentation', /from ['"].*(infrastructure|@app)\//],
+  ];
+
+  it.each(rules)('%s does not depend on outer layers', (dir, forbidden) => {
+    for (const source of sources(dir)) expect(source).not.toMatch(forbidden);
+  });
+});

@@ -1,0 +1,40 @@
+:root {
+  --bg: #0c0b0a;
+  --bg-raised: #121110;
+  --surface: #171513;
+  --surface-hover: #1e1b18;
+  --border: rgba(236, 230, 218, 0.1);
+  --border-strong: rgba(236, 230, 218, 0.2);
+  --text: #ece6da;
+  --text-muted: #b0a99d;
+  --text-subtle: #878177;
+  --accent: #d9c39a;
+  --accent-2: #ff8a4c;
+  --accent-contrast: #14110c;
+
+  --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --font-body: 'Inter Variable', system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+
+  --container: 1240px;
+  --gutter: clamp(20px, 5vw, 48px);
+  --section-space: clamp(80px, 11vw, 150px);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --header-height: 76px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* RGB triplet used by the animated contour background. */
+  --line: 217, 195, 154;
+  /* Per-project and per-skill hues: tinted card surfaces and readable coloured text. */
+  --tint-s: 32%;
+  --tint-l: 13%;
+  --ink-s: 84%;
+  --ink-l: 76%;
+  --glow-l: 24%;
+  --card-base: #121110;
+  --shadow: 0 20px 50px -20px #000;
+
+  color-scheme: dark;
+}

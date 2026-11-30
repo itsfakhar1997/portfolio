@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0c0b0a" />
+    <title>Fakhar Abbas — Senior UI/UX &amp; Product Designer</title>
+    <meta name="description" content="Fakhar Abbas is a Senior UI/UX and Product Designer with 5+ years of experience designing SaaS, B2B, web and mobile products." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Fakhar Abbas — Senior UI/UX &amp; Product Designer" />
+    <meta property="og:description" content="SaaS, B2B, web and mobile product design, from concept to production." />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script>
+      // Applies the saved theme before first paint, so the page never flashes the wrong colours.
+      (function () {
+        var theme;
+        try { theme = localStorage.getItem('theme'); } catch (e) {}
+        if (theme !== 'dark' && theme !== 'light' && theme !== 'contrast') {
+          theme = window.matchMedia('(prefers-contrast: more)').matches ? 'contrast' : 'dark';
+        }
+        document.documentElement.dataset.theme = theme;
+        var colors = { dark: '#0c0b0a', light: '#f5f1e8', contrast: '#000000' };
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', colors[theme]);
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

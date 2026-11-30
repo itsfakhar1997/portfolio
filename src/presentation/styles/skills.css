@@ -1,0 +1,127 @@
+.skills { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px; }
+.skill { grid-column: span 6; opacity: 0; transform: translateY(50px) scale(.96); transition: opacity .8s var(--ease), transform .9s var(--ease); }
+.skill.is-visible { opacity: 1; transform: none; }
+.skill--design { grid-column: span 7; }
+.skill--ux { grid-column: span 5; }
+.skill--ai { grid-column: 1 / -1; }
+.skill--team { grid-column: span 7; }
+.skill--code { grid-column: span 5; }
+
+/* A one-pixel gradient frame that brightens where the pointer is. */
+.skill__card { position: relative; isolation: isolate; display: flex; flex-direction: column; gap: 24px; height: 100%; overflow: hidden; padding: clamp(22px, 2.6vw, 34px); border: 1px solid transparent; border-radius: 24px;
+  background:
+    linear-gradient(165deg, hsl(var(--hue) var(--tint-s) var(--tint-l)), var(--card-base) 55%) padding-box,
+    linear-gradient(150deg, hsl(var(--hue) 75% 66% / .75), var(--border) 42%, hsl(var(--hue) 75% 60% / .3)) border-box;
+  transition: transform .45s var(--ease), box-shadow .45s var(--ease); }
+.skill__card::before { content: ''; position: absolute; inset: 0; z-index: -1; opacity: 0; background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 0), hsl(var(--hue) 85% 65% / .2), transparent 70%); transition: opacity .35s; }
+.skill__card:hover { transform: translateY(-6px); box-shadow: 0 34px 70px -34px hsl(var(--hue) 80% 55% / .55); }
+.skill__card:hover::before { opacity: 1; }
+
+.skill__head { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.skill__number { display: grid; place-items: center; flex: none; width: 42px; height: 42px; border-radius: 12px; background: hsl(var(--hue) 82% 68%); color: #100e0c; font: 700 .8rem var(--font-mono); transition: transform .5s var(--ease); }
+.skill__card:hover .skill__number { transform: rotate(-10deg) scale(1.08); }
+.skill__head h3 { min-width: 0; margin-right: auto; font-size: clamp(1.4rem, 2.4vw, 2rem); }
+.skill__count { padding: 5px 11px; border: 1px solid hsl(var(--hue) 70% 65% / .4); border-radius: 999px; color: hsl(var(--hue) var(--ink-s) var(--ink-l)); font: 500 .66rem var(--font-mono); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
+
+.skill__lists { display: grid; gap: 14px; margin-top: auto; }
+.skill__chips, .skill__practices { display: flex; flex-wrap: wrap; gap: 9px; }
+.skill li { opacity: 0; transform: translateY(14px) scale(.85); transition: opacity .45s var(--ease), transform .55s cubic-bezier(.34, 1.56, .64, 1); transition-delay: calc(var(--i, 0) * 45ms + 250ms); }
+.skill.is-visible .skill__lists li { opacity: 1; transform: none; }
+.skill__lists li > span { display: flex; align-items: center; gap: 9px; padding: 8px 15px; border: 1px solid hsl(var(--hue) 40% 70% / .22); border-radius: 999px; background: hsl(var(--hue) 45% 60% / .09); color: var(--text); font-size: .88rem; transition: background-color .22s, border-color .22s, color .22s, translate .22s var(--ease); }
+.skill__lists li > span:hover { translate: 0 -4px; border-color: hsl(var(--hue) 82% 68%); background: hsl(var(--hue) 82% 68%); color: #100e0c; }
+
+/* AI card: wider, with a light that travels around it. */
+.skill--ai .skill__card { background:
+    radial-gradient(80% 120% at 100% 0%, hsl(262 60% var(--glow-l) / .75), transparent 60%) padding-box,
+    linear-gradient(var(--card-base), var(--card-base)) padding-box,
+    conic-gradient(from var(--angle), var(--border) 0 55%, #a58bff 70%, #ff8a4c 80%, #d9c39a 88%, var(--border) 96%) border-box;
+  border-width: 1.5px; animation: orbit-border 6s linear infinite; }
+@property --angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.skill--ai .skill__lists li > span { padding-left: 8px; border-radius: 14px; }
+.skill--ai .skill__chips b { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; background: linear-gradient(140deg, hsl(var(--hue) 85% 72%), #ff8a4c); color: #100e0c; font: 700 .82rem var(--font-display); }
+.skill--ai .skill__practices { padding-top: 14px; border-top: 1px dashed hsl(var(--hue) 50% 70% / .25); }
+.skill--ai .skill__practices li > span { padding-left: 15px; border-style: dashed; border-radius: 999px; }
+.skill--ai .skill__lists { max-width: 78%; }
+
+/* ---------- Illustrations ---------- */
+.viz { position: relative; height: 150px; overflow: hidden; border-radius: 16px; background: radial-gradient(hsl(var(--hue) 40% 75% / .16) 1px, transparent 1.4px) 0 0 / 18px 18px, color-mix(in srgb, var(--text) 4%, transparent); }
+
+.viz__frame { position: absolute; left: 8%; top: 26px; display: flex; align-items: center; gap: 18px; padding: 20px 24px; border: 1.5px solid hsl(var(--hue) 85% 68%); background: var(--surface); animation: float 6s ease-in-out infinite; }
+.viz__frame i { position: absolute; width: 8px; height: 8px; border: 1.5px solid hsl(var(--hue) 85% 68%); background: #fff; }
+.viz__frame i:nth-of-type(1) { left: -5px; top: -5px; }
+.viz__frame i:nth-of-type(2) { right: -5px; top: -5px; }
+.viz__frame i:nth-of-type(3) { left: -5px; bottom: -5px; }
+.viz__frame i:nth-of-type(4) { right: -5px; bottom: -5px; }
+.viz__frame b { font: 600 2.6rem/1 var(--font-display); }
+.viz__button { padding: 8px 16px; border-radius: 999px; background: hsl(var(--hue) 85% 68%); color: #100e0c; font-size: .78rem; font-weight: 600; animation: press 4s var(--ease) infinite; }
+.viz__swatches { display: flex; }
+.viz__swatches em { width: 28px; height: 28px; margin-left: -8px; border: 2px solid var(--surface); border-radius: 50%; background: var(--accent); }
+.viz__swatches em:nth-child(2) { background: var(--accent-2); }
+.viz__swatches em:nth-child(3) { background: #5ee6d0; }
+.viz__swatches em:nth-child(4) { background: #a58bff; }
+.viz__cursor { position: absolute; left: 62%; top: 68px; fill: hsl(var(--hue) 85% 68%); animation: wander 7s ease-in-out infinite; }
+.viz__cursor span { display: inline-block; margin-left: 12px; padding: 2px 9px; border-radius: 4px 10px 10px 10px; background: hsl(var(--hue) 85% 68%); color: #100e0c; font-size: .72rem; font-weight: 600; }
+
+.viz--ux svg { width: 100%; height: 100%; padding: 8px; }
+.viz__path { fill: none; stroke: hsl(var(--hue) 60% 65% / .6); stroke-width: 2; stroke-dasharray: 6 7; animation: march 1.2s linear infinite; }
+.viz__node { fill: var(--card-base); stroke: hsl(var(--hue) 75% 65%); stroke-width: 3; }
+.viz__halo { fill: hsl(var(--hue) 75% 60% / .22); transform-box: fill-box; transform-origin: center; animation: halo 4.4s ease-in-out infinite backwards; }
+.viz__runner { fill: var(--text); filter: drop-shadow(0 0 6px hsl(var(--hue) 90% 65%)); }
+.viz--ux text { fill: var(--text-muted); font: 500 11px var(--font-mono); text-anchor: middle; }
+
+.viz--ai { position: absolute; right: -10px; bottom: -30px; width: 300px; height: 300px; z-index: -1; background: none; }
+.viz__orbit { position: absolute; inset: 30px; }
+.viz__orbit span { position: absolute; inset: 0; border: 1px solid hsl(var(--hue) 70% 72% / .28); border-radius: 50%; animation: turn 12s linear infinite; }
+.viz__orbit span::after { content: ''; position: absolute; left: 50%; top: -6px; width: 11px; height: 11px; border-radius: 50%; background: hsl(var(--hue) 90% 76%); box-shadow: 0 0 18px 4px hsl(var(--hue) 90% 65% / .6); }
+.viz__orbit span:nth-child(2) { inset: 40px; animation-duration: 8s; animation-direction: reverse; }
+.viz__orbit span:nth-child(2)::after { background: #ff8a4c; box-shadow: 0 0 18px 4px rgba(255, 138, 76, .55); }
+.viz__orbit span:nth-child(3) { inset: 80px; animation-duration: 5s; }
+.viz__orbit span:nth-child(3)::after { background: var(--accent); box-shadow: 0 0 16px 3px rgba(217, 195, 154, .55); }
+.viz__orbit b { position: absolute; inset: 0; display: grid; place-items: center; font-size: 2.6rem; color: var(--text); text-shadow: 0 0 30px hsl(var(--hue) 90% 70%); animation: blink 3s ease-in-out infinite; }
+
+.viz__team { display: flex; align-items: center; justify-content: space-between; height: 100%; padding-inline: 9%; }
+.viz__team::before { content: ''; position: absolute; left: 14%; right: 14%; top: 62px; border-top: 2px dashed hsl(var(--hue) 60% 65% / .45); }
+.viz__team li { position: relative; display: grid; justify-items: center; gap: 8px; opacity: 1; animation: hop 3.2s ease-in-out infinite; }
+.skill .viz__team li { opacity: 1; transform: none; }
+.viz__team b { display: grid; place-items: center; width: 56px; height: 56px; border: 3px solid var(--card-base); border-radius: 50%; background: linear-gradient(140deg, hsl(var(--hue) 80% 74%), hsl(calc(var(--hue) - 24) 75% 56%)); color: #100e0c; font: 700 1.2rem var(--font-display); }
+.viz__team small { color: var(--text-muted); font: 500 .68rem var(--font-mono); }
+
+.viz__code { display: grid; align-content: center; gap: 6px; height: 100%; margin: 0; padding: 0 22px; font: 400 .78rem/1.5 var(--font-mono); color: var(--text); }
+.viz__code span { overflow: hidden; width: 0; white-space: pre; }
+.skill.is-visible .viz__code span { animation: type 7s steps(30, end) infinite; }
+.skill.is-visible .viz__code span:nth-child(2) { animation-delay: .5s; }
+.skill.is-visible .viz__code span:nth-child(3) { animation-delay: 1s; }
+.skill.is-visible .viz__code span:nth-child(4) { animation-delay: 1.5s; }
+.viz__code em { font: inherit; color: hsl(var(--hue) var(--ink-s) var(--ink-l)); }
+.viz__code q { color: var(--accent); }
+.viz__code u { text-decoration: none; color: var(--accent-2); }
+
+@keyframes orbit-border { to { --angle: 360deg; } }
+@keyframes press { 0%, 70%, 100% { scale: 1; } 78% { scale: .9; } }
+@keyframes wander { 0%, 100% { translate: 0 0; } 30% { translate: -150px 16px; } 55% { translate: -40px -34px; } 80% { translate: 50px 6px; } }
+@keyframes march { to { stroke-dashoffset: -13; } }
+@keyframes halo { 0%, 30%, 100% { transform: scale(.5); opacity: 0; } 12% { transform: scale(1.2); opacity: 1; } }
+@keyframes turn { to { rotate: 1turn; } }
+@keyframes hop { 0%, 40%, 100% { translate: 0 0; } 20% { translate: 0 -10px; } }
+@keyframes type { 0% { width: 0; } 25%, 92% { width: 100%; } 100% { width: 0; } }
+
+@media (max-width: 980px) {
+  .skill.skill { grid-column: 1 / -1; }
+  .skill--ai .skill__lists { max-width: none; }
+  .viz--ai { opacity: .35; }
+}
+@media (max-width: 420px) {
+  .skill__count { display: none; }
+  .skill__head h3 { font-size: 1.25rem; }
+  .viz__frame { left: 20px; gap: 12px; padding: 16px; }
+  .viz__swatches { display: none; }
+  .viz__team { padding-inline: 16px; }
+  .viz__team b { width: 46px; height: 46px; }
+  .viz__team::before { top: 58px; }
+  .viz__code { padding-inline: 14px; font-size: .7rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skill, .skill li { opacity: 1; transform: none; }
+  .viz__runner { display: none; }
+  .viz__code span { width: auto; }
+}
