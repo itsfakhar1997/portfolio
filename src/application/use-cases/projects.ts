@@ -9,6 +9,10 @@ export const getFeaturedProjects = (repo: PortfolioRepository) =>
 export const filterProjects = (repo: PortfolioRepository, filter: ProjectFilter) =>
   repo.getProjects().filter((project) => filter === 'all' || project.category === filter);
 
+/** The project count rounded down to a ten, for "30+" style headlines. Always below the real total. */
+export const getProjectMilestone = (repo: PortfolioRepository) =>
+  Math.floor((repo.getProjects().length - 1) / 10) * 10;
+
 export interface ProjectDetail {
   project: ProjectWithMedia;
   next: ProjectWithMedia;

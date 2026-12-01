@@ -1,4 +1,4 @@
-export type ProjectCategory = 'saas' | 'enterprise' | 'mobile';
+export type ProjectCategory = 'saas' | 'enterprise' | 'mobile' | 'web';
 
 export interface CaseStudy {
   overview?: string;
@@ -25,6 +25,12 @@ export interface Project {
   hidden?: boolean;
   /** Optional long-form story. Only the parts that are filled in are shown. */
   caseStudy?: CaseStudy;
+  /** What a full-page design contains, from top to bottom. */
+  pageSections?: readonly string[];
+  /** Captions for the gallery images, in file order. */
+  galleryLabels?: readonly string[];
+  /** Short project facts such as role, platform or duration. */
+  facts?: readonly (readonly [label: string, value: string])[];
 }
 
 export interface ProjectMedia {

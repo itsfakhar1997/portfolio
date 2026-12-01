@@ -21,7 +21,7 @@
 .hero__intro strong { color: var(--text); font-weight: 600; }
 .hero__intro .actions { margin-top: 20px; }
 .hero__tiles { position: absolute; z-index: 5; right: var(--gutter); top: calc(var(--header-height) + 4vh); display: flex; gap: 10px; animation-delay: .75s; }
-.hero__tiles li { width: 124px; padding: 14px; border: 1px solid var(--border); border-radius: 6px; background: linear-gradient(160deg, color-mix(in srgb, var(--text) 10%, transparent), color-mix(in srgb, var(--text) 2%, transparent)); backdrop-filter: blur(10px); }
+.hero__tiles li { width: 124px; padding: 14px; border: 1px solid var(--border); border-radius: 6px; text-align: center; background: linear-gradient(160deg, color-mix(in srgb, var(--text) 10%, transparent), color-mix(in srgb, var(--text) 2%, transparent)); backdrop-filter: blur(10px); }
 .hero__tiles strong { display: block; margin-bottom: 18px; font: 600 2rem/1 var(--font-display); }
 .hero__tiles span { display: block; font: 500 .62rem/1.5 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); }
 .hero__corner { position: absolute; z-index: 5; bottom: 28px; font: 500 .68rem var(--font-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--text-subtle); }

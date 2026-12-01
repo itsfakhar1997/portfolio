@@ -4,7 +4,7 @@ import { join } from 'node:path';
 
 export const ALIASES = {
   'talent-tree-hrm': ['talenttree'],
-  ezelogs: ['ezelog'],
+  'construct-iq': ['constructiq', 'ezelog'],
   revdsm: ['revdsm'],
   'lift-buddy': ['liftbuddy'],
   'golden-ops': ['goldenops'],
@@ -16,7 +16,27 @@ export const ALIASES = {
   obm: ['obm'],
   'deal-asan': ['dealasan'],
   artistry: ['artistry'],
+  consultex: ['consultex'],
+  movejoy: ['movejoy'],
+  gadger: ['gadger'],
+  jurid: ['jurid'],
+  'mousse-care': ['moussecare'],
+  thestore: ['thestore'],
+  'dino-painting': ['dinopainting'],
+  'flawless-finishing': ['flawlessfinishing'],
+  'just-bank': ['justbank'],
+  'new-haven': ['newhaven'],
+  preesoft: ['preesoft'],
+  'social-remit': ['socialremit'],
+  'site-finder': ['sitefinder'],
+  'neural-canopy': ['neuralcanopy'],
+  drivon: ['drivon'],
+  'boulevard-construction': ['boulevard'],
+  'float-bot': ['floatbot'],
+  urbane: ['urbane'],
   opul: ['opul', 'bankinglanding', 'bankingcard'],
+  // Last, so names such as 'banking landing' match their own project first.
+  bank: ['bank'],
 };
 
 export function matchSlug(name) {

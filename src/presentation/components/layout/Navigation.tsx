@@ -35,6 +35,11 @@ export function Navigation() {
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
 
+  // On the resume itself the top button leads on to the projects instead.
+  const cta = pathname.startsWith('/resume')
+    ? { label: 'Portfolio', to: '/work' }
+    : { label: 'Resume', to: '/resume' };
+
   const current = (to: string) =>
     !to.includes('#') && pathname.startsWith(to) ? ('page' as const) : undefined;
 
@@ -51,7 +56,7 @@ export function Navigation() {
           <div className="header__end">
             <a className="header__email" href={`mailto:${profile.email}`}>{profile.email}</a>
             <div className="header__resume">
-              <Button to="/resume" variant="ghost" icon="arrowRight">Resume</Button>
+              <Button to={cta.to} variant="ghost" icon="arrowRight">{cta.label}</Button>
             </div>
           </div>
           <button type="button" className="header__toggle" aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>
@@ -68,7 +73,8 @@ export function Navigation() {
       </header>
 
       <nav className="dock" aria-label="Primary">
-        {LINKS.map((item) => (
+        {/* Resume already sits in the top bar wherever the dock is visible. */}
+        {LINKS.filter((item) => item.to !== '/resume').map((item) => (
           <Link key={item.to} to={item.to} aria-current={current(item.to)}>{item.label}</Link>
         ))}
         <Link to="/#contact" className="dock__cta">

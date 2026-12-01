@@ -19,7 +19,7 @@ describe('image import', () => {
   });
 
   it('uses the page name when a frame name says nothing', () => {
-    const file = { document: { children: [{ name: 'Ezelogs', children: [{ id: '1:2', name: 'Frame 4', type: 'FRAME' }, { id: '1:3', name: 'note', type: 'TEXT' }] }] } };
-    expect(listFrames(file, matchSlug)).toEqual([{ id: '1:2', name: 'Frame 4', page: 'Ezelogs', slug: 'ezelogs' }]);
+    const file = { document: { children: [{ name: 'ConstructIQ', children: [{ id: '1:2', name: 'Frame 4', type: 'FRAME' }, { id: '1:3', name: 'note', type: 'TEXT' }] }] } };
+    expect(listFrames(file, matchSlug)).toEqual([{ id: '1:2', name: 'Frame 4', page: 'ConstructIQ', slug: 'construct-iq' }]);
   });
 });

@@ -7,9 +7,10 @@ import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 const FILTERS: { value: ProjectFilter; label: string }[] = [
   { value: 'all', label: 'All work' },
-  { value: 'saas', label: 'SaaS & web' },
+  { value: 'saas', label: 'SaaS platforms' },
   { value: 'enterprise', label: 'Enterprise & dashboards' },
   { value: 'mobile', label: 'Mobile apps' },
+  { value: 'web', label: 'Websites & e-commerce' },
 ];
 
 export function WorkPage() {
@@ -27,7 +28,7 @@ export function WorkPage() {
       <div className="container">
         <SectionLabel icon="grid">Portfolio</SectionLabel>
         <h1>Work</h1>
-        <p className="page__intro">SaaS platforms, enterprise dashboards and mobile apps across HR, construction, real estate, sales, operations, banking, the creator economy, fitness and wellness.</p>
+        <p className="page__intro">SaaS platforms, enterprise dashboards, mobile apps, websites and online stores across many industries.</p>
         <div className="filters" role="group" aria-label="Filter projects">
           {FILTERS.map((filter) => (
             <button key={filter.value} type="button" aria-pressed={active === filter.value} onClick={() => select(filter.value)}>

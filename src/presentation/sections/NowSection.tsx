@@ -24,7 +24,8 @@ export function NowSection() {
           </div>
         ))}
       </dl>
-      <ProjectReel projects={repo.getProjects()} />
+      {/* A selection keeps the home page quick to load as the portfolio grows. */}
+      <ProjectReel projects={repo.getProjects().slice(0, 12)} />
     </section>
   );
 }

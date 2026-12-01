@@ -2,7 +2,7 @@ import type { Profile } from '../../domain/entities/Profile';
 
 export const profile: Omit<Profile, 'photos'> = {
   name: 'Fakhar Abbas',
-  title: 'Senior UI/UX & Product Designer',
+  title: 'Lead Product & UI/UX Designer',
   headline: 'Designing complex products that feel clear and effortless.',
   summary:
     'I design SaaS, B2B, web and mobile products from concept to production, turning business challenges into user-centered, research-driven solutions.',
