@@ -38,7 +38,8 @@ describe('project covers', () => {
     const projects = repo.getProjects();
     const added = ['consultex', 'movejoy', 'gadger', 'jurid', 'mousse-care', 'thestore', 'bank',
       'dino-painting', 'flawless-finishing', 'just-bank', 'new-haven', 'preesoft', 'social-remit',
-      'site-finder', 'neural-canopy', 'drivon', 'boulevard-construction', 'float-bot', 'urbane'];
+      'site-finder', 'neural-canopy', 'drivon', 'boulevard-construction', 'float-bot', 'urbane',
+      'artificial-infinity', 'tecaudex'];
     expect(projects.slice(12).map((p) => p.slug)).toEqual(added);
     for (const project of projects.slice(12)) {
       expect(project.featured).toBe(false);
@@ -77,7 +78,6 @@ describe('project covers', () => {
       expect(project.media.cover, project.slug).toBeDefined();
     }
     expect(getProjectDetail(repo, 'golden-ops')).toBeUndefined();
-    expect(getProjectDetail(repo, 'tecaudex')).toBeUndefined();
   });
 
   it('feature only projects that have a real cover', () => {

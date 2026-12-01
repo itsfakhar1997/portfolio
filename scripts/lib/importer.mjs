@@ -34,6 +34,7 @@ export const ALIASES = {
   'boulevard-construction': ['boulevard'],
   'float-bot': ['floatbot'],
   urbane: ['urbane'],
+  'artificial-infinity': ['artificialinfinity', 'artifical'],
   opul: ['opul', 'bankinglanding', 'bankingcard'],
   // Last, so names such as 'banking landing' match their own project first.
   bank: ['bank'],
