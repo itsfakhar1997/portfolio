@@ -1,4 +1,5 @@
 import { formatMonth, getCurrentRole } from '@application/use-cases/career';
+import { getProjectMilestone } from '@application/use-cases/projects';
 import { CountUp } from '../components/motion/CountUp';
 import { Reveal } from '../components/ui/Reveal';
 import { Section } from '../components/ui/Section';
@@ -18,7 +19,7 @@ export function AboutSection() {
   ].filter((row) => !!row);
   const stats = [
     { value: profile.yearsOfExperience, suffix: '+', label: 'Years designing' },
-    { value: repo.getProjects().length, label: 'Selected projects' },
+    { value: getProjectMilestone(repo), suffix: '+', label: 'Selected projects' },
     { value: repo.getExperience().length, label: 'Design roles' },
   ];
 

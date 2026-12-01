@@ -8,7 +8,7 @@ const ASSETS = 'src/assets/projects';
 
 if (!existsSync(INBOX)) {
   mkdirSync(INBOX);
-  console.log(`Created ${INBOX}/. Put your exported images there (e.g. "ezelogs-1.png"), then run this again.`);
+  console.log(`Created ${INBOX}/. Put your exported images there (e.g. "constructiq-1.png"), then run this again.`);
   process.exit(0);
 }
 

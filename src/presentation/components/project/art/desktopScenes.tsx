@@ -49,7 +49,7 @@ export const HrScene = () => (
 
 export const ConstructionScene = () => (
   <>
-    <Window title="Ezelogs — Site operations" nav={['Dashboard', 'Daily logs', 'Crews', 'Timesheets', 'Reports']}>
+    <Window title="ConstructIQ — Site operations" nav={['Dashboard', 'Daily logs', 'Crews', 'Timesheets', 'Reports']}>
       <Stats labels={['Active sites', 'Crew on site', 'Open logs']} />
       <Panel x={142} y={130} w={398} h={150} />
       <Text x={156} y={152}>Schedule</Text>

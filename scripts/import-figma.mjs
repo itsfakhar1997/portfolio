@@ -4,7 +4,7 @@
  *   FIGMA_TOKEN=... npm run import:figma -- --list   preview frames and their matches
  *   FIGMA_TOKEN=... npm run import:figma             download the matched frames
  *
- * To map frames by hand, create scripts/figma-map.json: { "12:34": "ezelogs" }
+ * To map frames by hand, create scripts/figma-map.json: { "12:34": "construct-iq" }
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';

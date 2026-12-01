@@ -6,6 +6,7 @@ import { ProjectCover } from '../components/project/ProjectCover';
 import { Button } from '../components/ui/Button';
 import { Icon } from '../components/ui/Icon';
 import { Reveal } from '../components/ui/Reveal';
+import { scrollToTarget } from '../hooks/smoothScroll';
 import { usePortfolio } from '../context/PortfolioContext';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useScrollProgress, viewProgress } from '../hooks/useScrollProgress';
@@ -43,6 +44,13 @@ export function ProjectPage() {
 
         <div className="project__body">
           <aside>
+            {project.facts && (
+              <dl className="facts">
+                {project.facts.map(([label, value]) => (
+                  <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
+                ))}
+              </dl>
+            )}
             <h2 className="label">Design focus</h2>
             <ul className="bullets">{project.focus.map((item) => <li key={item}>{item}</li>)}</ul>
           </aside>
@@ -56,6 +64,19 @@ export function ProjectPage() {
                 </section>
               ) : null;
             })}
+            {project.pageSections && (
+              <section className="story">
+                <h2>What’s on the page</h2>
+                <ol className="sections-list">
+                  {project.pageSections.map((item) => <li key={item}>{item}</li>)}
+                </ol>
+                <div className="actions">
+                  <Button variant="ghost" icon="arrowRight" onClick={() => scrollToTarget(document.getElementById('full-design')!)}>
+                    See the full design
+                  </Button>
+                </div>
+              </section>
+            )}
             {behance && (
               <section className="story">
                 <h2>Explore the design work</h2>
@@ -73,13 +94,17 @@ export function ProjectPage() {
         </div>
 
         {project.media.gallery.length > 0 && (
-          <div className="gallery">
+          <section id="full-design" className="gallery" aria-labelledby="full-design-title">
+            <h2 id="full-design-title">Full design</h2>
             {project.media.gallery.map((src, i) => (
               <Reveal key={src}>
-                <img src={src} alt={`${project.name} screen ${i + 1}`} loading="lazy" />
+                <figure>
+                  {project.galleryLabels?.[i] && <figcaption>{project.galleryLabels[i]}</figcaption>}
+                  <img src={src} alt={`${project.name} ${project.galleryLabels?.[i] ?? 'full design'}`} loading="lazy" decoding="async" />
+                </figure>
               </Reveal>
             ))}
-          </div>
+          </section>
         )}
 
         <Link to={`/work/${next.slug}`} className="next">

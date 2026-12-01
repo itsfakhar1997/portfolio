@@ -41,6 +41,7 @@
 
 /* ---------- Project index ---------- */
 .index { position: relative; }
+.index__more { display: flex; justify-content: center; margin-top: 40px; }
 .index__row { display: grid; grid-template-columns: 56px minmax(0, 1fr) minmax(0, .7fr) 28px; gap: 20px; align-items: center; padding-block: 30px; border-top: 1px solid var(--border); transition: padding .4s var(--ease), border-color .3s; }
 .index li:last-child .index__row { border-bottom: 1px solid var(--border); }
 .index__row:hover, .index__row:focus-visible { padding-inline: 20px; border-color: hsl(var(--hue) 60% 65% / .6); }

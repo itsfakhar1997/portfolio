@@ -1,3 +1,4 @@
+import { getProjectMilestone } from '@application/use-cases/projects';
 import { Button } from '../components/ui/Button';
 import { usePortfolio } from '../context/PortfolioContext';
 import { usePointerVars } from '../hooks/usePointerVars';
@@ -43,7 +44,7 @@ export function HeroSection() {
 
         <ul className="hero__tiles rise">
           <li><strong>{profile.yearsOfExperience}+</strong><span>Years of experience</span></li>
-          <li><strong>{repo.getProjects().length}</strong><span>Selected projects</span></li>
+          <li><strong>{getProjectMilestone(repo)}+</strong><span>Selected projects</span></li>
         </ul>
 
         <p className="hero__corner hero__corner--left" aria-hidden="true">Research-driven design</p>

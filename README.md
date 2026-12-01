@@ -41,11 +41,11 @@ npm run import:figma                        # download matched frames
 ```
 
 If frame or page names do not contain project names, create
-`scripts/figma-map.json` such as `{ "12:34": "ezelogs" }` using ids from `--list`.
+`scripts/figma-map.json` such as `{ "12:34": "construct-iq" }` using ids from `--list`.
 
 **From exported files** (Behance, Figma export, screenshots): run
 `npm run import:images` once to create `portfolio-inbox/`, drop in files whose
-names contain the project name (`ezelogs-1.png`), then run it again.
+names contain the project name (`constructiq-1.png`), then run it again.
 
 **By hand:** `src/assets/projects/<slug>/cover.jpg`, then `01.jpg`, `02.jpg`, ...
 ### Your photos
@@ -94,7 +94,7 @@ the browser. Colours live in `styles/tokens.css` (dark) and `styles/themes.css`.
 ## Figma-style cursor
 
 On mouse devices a named Figma-style cursor replaces the system pointer, with
-a short description of each section. Edit its lines in
+short hints such as "View project". Edit its lines in
 `components/motion/guideMessages.ts`. Removing `<GuideCursor />` from
 `Layout.tsx` restores the normal pointer.
 

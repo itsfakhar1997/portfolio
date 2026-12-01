@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -9,7 +10,7 @@ const repo = createStaticPortfolioRepository();
 
 describe('use cases', () => {
   it('filters by category and keeps every project under "all"', () => {
-    const total = ['saas', 'enterprise', 'mobile'].reduce(
+    const total = ['saas', 'enterprise', 'mobile', 'web'].reduce(
       (sum, c) => sum + filterProjects(repo, c as 'saas').length, 0);
     expect(total).toBe(filterProjects(repo, 'all').length);
   });
@@ -33,6 +34,43 @@ describe('use cases', () => {
 });
 
 describe('project covers', () => {
+  it('keeps full-page designs after the first twelve and out of the featured work', () => {
+    const projects = repo.getProjects();
+    const added = ['consultex', 'movejoy', 'gadger', 'jurid', 'mousse-care', 'thestore', 'bank',
+      'dino-painting', 'flawless-finishing', 'just-bank', 'new-haven', 'preesoft', 'social-remit',
+      'site-finder', 'neural-canopy', 'drivon', 'boulevard-construction', 'float-bot', 'urbane'];
+    expect(projects.slice(12).map((p) => p.slug)).toEqual(added);
+    for (const project of projects.slice(12)) {
+      expect(project.featured).toBe(false);
+      expect(project.media.gallery.length, project.slug).toBeGreaterThan(0);
+      expect(project.caseStudy?.overview, project.slug).toBeDefined();
+    }
+  });
+
+  it('adds no duplicate designs', () => {
+    const files = readdirSync('src/assets/projects', { recursive: true, encoding: 'utf8' })
+      .filter((file) => file.endsWith('.webp'))
+      .map((file) => createHash('md5').update(readFileSync(join('src/assets/projects', file))).digest('hex'));
+    expect(new Set(files).size).toBe(files.length);
+    const names = repo.getProjects().map((p) => p.name.toLowerCase().replace(/[^a-z0-9]/g, ''));
+    expect(new Set(names).size).toBe(names.length);
+    expect(repo.getProjects().find((p) => p.slug === 'lift-buddy')!.media.gallery).toHaveLength(4);
+  });
+
+  it('shows both case studies for Deal Asan and Onkel Enno', () => {
+    for (const slug of ['deal-asan', 'onkel-enno']) {
+      const project = repo.getProjects().find((p) => p.slug === slug)!;
+      expect(project.media.gallery, slug).toHaveLength(2);
+      expect(Object.keys(project.caseStudy!), slug).toEqual(['overview', 'challenge', 'approach', 'outcome'].filter((k) => k in project.caseStudy!));
+    }
+  });
+
+  it('captions every gallery image where captions are used', () => {
+    for (const project of repo.getProjects().filter((p) => p.galleryLabels)) {
+      expect(project.galleryLabels, project.slug).toHaveLength(project.media.gallery.length);
+    }
+  });
+
   it('never shows hidden projects, and every visible one has a real cover', () => {
     for (const project of repo.getProjects()) {
       expect(project.hidden, project.slug).toBeFalsy();

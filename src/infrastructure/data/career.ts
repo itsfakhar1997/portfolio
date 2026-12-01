@@ -2,7 +2,7 @@ import type { Education, Experience, ProcessStep, Service, SkillGroup } from '..
 
 export const experience: readonly Experience[] = [
   {
-    role: 'UI/UX Team Lead',
+    role: 'Head of Marketing & Design',
     company: 'Preesoft',
     start: { year: 2025, month: 1 },
     highlights: [

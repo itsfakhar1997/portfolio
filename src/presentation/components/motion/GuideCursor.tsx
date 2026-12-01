@@ -27,7 +27,7 @@ const ACTIVE_CLASS = 'has-figma-cursor';
 
 /**
  * A Figma-style collaborator cursor that replaces the system pointer for mouse users:
- * a named arrow that describes the section it is over.
+ * a named arrow with a short hint on items whose action is not spelled out.
  * Touch devices keep their normal behaviour.
  */
 export function GuideCursor({ name }: { name: string }) {
@@ -71,12 +71,15 @@ export function GuideCursor({ name }: { name: string }) {
       if (node.classList.contains('is-on')) inspect(document.elementFromPoint(pointer.x, pointer.y));
     };
     const down = () => buddy.classList.add('is-down');
+    // A click can change what is under the pointer, such as opening a panel.
+    const click = () => requestAnimationFrame(scroll);
     const up = () => buddy.classList.remove('is-down');
 
     window.addEventListener('pointermove', move, { passive: true });
     window.addEventListener('pointerdown', down, { passive: true });
     window.addEventListener('pointerup', up, { passive: true });
     window.addEventListener('scroll', scroll, { passive: true });
+    window.addEventListener('click', click);
     window.addEventListener('blur', leave);
     document.documentElement.addEventListener('pointerleave', leave);
     return () => {
@@ -85,6 +88,7 @@ export function GuideCursor({ name }: { name: string }) {
       window.removeEventListener('pointerdown', down);
       window.removeEventListener('pointerup', up);
       window.removeEventListener('scroll', scroll);
+      window.removeEventListener('click', click);
       window.removeEventListener('blur', leave);
       document.documentElement.removeEventListener('pointerleave', leave);
     };
