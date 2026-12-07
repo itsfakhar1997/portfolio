@@ -34,12 +34,15 @@ export function ProjectPage() {
     <article className="page project" key={project.slug} style={hueStyle(project.slug)}>
       <div className="container">
         <Link to="/work" className="back"><Icon name="arrowLeft" /> All work</Link>
-        <p className="eyebrow">{project.type}</p>
-        <h1>{project.name}</h1>
-        <p className="project__headline">{project.headline}</p>
-        <p className="page__intro">{project.summary}</p>
-
-        <div ref={hero} className="project__hero rise" style={{ animationDelay: '150ms' }}><ProjectCover project={project} eager /></div>
+        <div className="project__top">
+          <div className="project__head">
+            <p className="eyebrow">{project.type}</p>
+            <h1>{project.name}</h1>
+            <p className="project__headline">{project.headline}</p>
+            <p className="page__intro">{project.summary}</p>
+          </div>
+          <div ref={hero} className="project__hero rise" style={{ animationDelay: '150ms' }}><ProjectCover project={project} eager /></div>
+        </div>
         {!project.media.cover && <p className="project__note">The visual above is concept art made for this site, not a screenshot of the product.</p>}
 
         <div className="project__body">

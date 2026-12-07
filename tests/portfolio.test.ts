@@ -39,7 +39,7 @@ describe('project covers', () => {
     const added = ['consultex', 'movejoy', 'gadger', 'jurid', 'mousse-care', 'thestore', 'bank',
       'dino-painting', 'flawless-finishing', 'just-bank', 'new-haven', 'preesoft', 'social-remit',
       'site-finder', 'neural-canopy', 'drivon', 'boulevard-construction', 'float-bot', 'urbane',
-      'artificial-infinity', 'tecaudex'];
+      'artificial-infinity', 'tecaudex', 'swifthand-painting'];
     expect(projects.slice(12).map((p) => p.slug)).toEqual(added);
     for (const project of projects.slice(12)) {
       expect(project.featured).toBe(false);
@@ -58,8 +58,8 @@ describe('project covers', () => {
     expect(repo.getProjects().find((p) => p.slug === 'lift-buddy')!.media.gallery).toHaveLength(4);
   });
 
-  it('shows both case studies for Deal Asan and Onkel Enno', () => {
-    for (const slug of ['deal-asan', 'onkel-enno']) {
+  it('shows both case studies for Deal Asan and Smart Vend', () => {
+    for (const slug of ['deal-asan', 'smart-vend']) {
       const project = repo.getProjects().find((p) => p.slug === slug)!;
       expect(project.media.gallery, slug).toHaveLength(2);
       expect(Object.keys(project.caseStudy!), slug).toEqual(['overview', 'challenge', 'approach', 'outcome'].filter((k) => k in project.caseStudy!));

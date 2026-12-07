@@ -11,7 +11,7 @@ const ART: Record<string, { hue: number; Scene?: () => ReactElement }> = {
   'lift-buddy': { hue: 308, Scene: FitnessScene },
   'golden-ops': { hue: 45, Scene: OpsScene },
   'shl-london': { hue: 262, Scene: ProductionScene },
-  'onkel-enno': { hue: 218, Scene: VendingScene },
+  'smart-vend': { hue: 218, Scene: VendingScene },
   'your-inner-voice': { hue: 48, Scene: WellnessScene },
   tecaudex: { hue: 350, Scene: SaasScene },
   neighbor: { hue: 6 },
@@ -38,6 +38,7 @@ const ART: Record<string, { hue: number; Scene?: () => ReactElement }> = {
   'boulevard-construction': { hue: 22 },
   'float-bot': { hue: 265 },
   urbane: { hue: 226 },
+  'swifthand-painting': { hue: 262 },
   'artificial-infinity': { hue: 262 },
 };
 
