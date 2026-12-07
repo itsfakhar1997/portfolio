@@ -5,7 +5,7 @@ import { usePortfolio } from '../context/PortfolioContext';
 import { useScrollProgress, viewProgress } from '../hooks/useScrollProgress';
 
 const STATEMENT = 'I turn complex SaaS, enterprise and mobile workflows into products that feel clear, consistent and effortless to use.';
-const FLOATING = ['revdsm', 'lift-buddy', 'onkel-enno', 'your-inner-voice'];
+const FLOATING = ['revdsm', 'lift-buddy', 'smart-vend', 'your-inner-voice'];
 
 /** Words light up as the reader scrolls, while project visuals drift past. */
 export function StatementSection() {

@@ -133,7 +133,7 @@ export const ProductionScene = () => (
 
 export const VendingScene = () => (
   <>
-    <Window title="Onkel Enno — Machines" nav={['Dashboard', 'Machines', 'Inventory', 'Refills', 'Analytics']} active={2}>
+    <Window title="Smart Vend — Machines" nav={['Dashboard', 'Machines', 'Inventory', 'Refills', 'Analytics']} active={2}>
       <Stats labels={['Online', 'Low stock', 'Sales today']} />
       <Panel x={142} y={130} w={210} h={276} />
       <Text x={156} y={152}>Slot inventory</Text>

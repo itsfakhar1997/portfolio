@@ -9,7 +9,7 @@ export const ALIASES = {
   'lift-buddy': ['liftbuddy'],
   'golden-ops': ['goldenops'],
   'shl-london': ['shllondon', 'shl'],
-  'onkel-enno': ['onkelenno', 'enno', 'vending'],
+  'smart-vend': ['smartvend', 'onkelenno', 'enno', 'vending'],
   'your-inner-voice': ['yourinnervoice', 'innervoice'],
   tecaudex: ['tecaudex'],
   neighbor: ['neighbor', 'vegasguide'],
@@ -35,6 +35,7 @@ export const ALIASES = {
   'float-bot': ['floatbot'],
   urbane: ['urbane'],
   'artificial-infinity': ['artificialinfinity', 'artifical'],
+  'swifthand-painting': ['swifthand'],
   opul: ['opul', 'bankinglanding', 'bankingcard'],
   // Last, so names such as 'banking landing' match their own project first.
   bank: ['bank'],
