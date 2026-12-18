@@ -5,7 +5,7 @@ import { join } from 'node:path';
 export const ALIASES = {
   'talent-tree-hrm': ['talenttree'],
   'construct-iq': ['constructiq', 'ezelog'],
-  revdsm: ['revdsm'],
+  optivio: ['optivio', 'revdsm'],
   'lift-buddy': ['liftbuddy'],
   'golden-ops': ['goldenops'],
   'shl-london': ['shllondon', 'shl'],

@@ -72,7 +72,7 @@ export const ConstructionScene = () => (
 
 export const SalesScene = () => (
   <>
-    <Window title="revDSM — Sales performance" nav={['Overview', 'Leads', 'Territories', 'Teams', 'Reports']}>
+    <Window title="optIVIO — Sales performance" nav={['Overview', 'Leads', 'Territories', 'Teams', 'Reports']}>
       <Stats labels={['Pipeline', 'Visits', 'Closed']} />
       <Panel x={142} y={130} w={398} h={156} />
       <Text x={156} y={152}>Revenue trend</Text>
