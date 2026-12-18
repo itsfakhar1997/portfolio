@@ -7,7 +7,7 @@ import { FitnessScene, WellnessScene } from './mobileScenes';
 const ART: Record<string, { hue: number; Scene?: () => ReactElement }> = {
   'talent-tree-hrm': { hue: 248, Scene: HrScene },
   'construct-iq': { hue: 88, Scene: ConstructionScene },
-  revdsm: { hue: 132, Scene: SalesScene },
+  optivio: { hue: 132, Scene: SalesScene },
   'lift-buddy': { hue: 308, Scene: FitnessScene },
   'golden-ops': { hue: 45, Scene: OpsScene },
   'shl-london': { hue: 262, Scene: ProductionScene },

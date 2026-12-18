@@ -38,8 +38,8 @@ export const projects: readonly Project[] = [
     galleryLabels: ['Case study'],
   },
   {
-    slug: 'revdsm',
-    name: 'revDSM',
+    slug: 'optivio',
+    name: 'optIVIO',
     type: 'Dealer Sales Management Platform',
     category: 'enterprise',
     headline: 'A clearer sales workflow for dealer teams',
@@ -47,7 +47,7 @@ export const projects: readonly Project[] = [
     focus: ['Enterprise dashboard UX', 'Sales workflow optimization', 'Data visualization', 'User-centered interfaces'],
     featured: true,
     caseStudy: {
-      overview: 'revDSM is a data, sales and marketing platform for dealer sales teams. It brings canvasser management, sales zones, leads, appointments and performance reporting into one dashboard, with a learning area for the team.',
+      overview: 'optIVIO is a data, sales and marketing platform for dealer sales teams. It brings canvasser management, sales zones, leads, appointments and performance reporting into one dashboard, with a learning area for the team.',
       approach: 'A consistent dashboard layout keeps navigation familiar from screen to screen. Tables, status labels and charts make field activity such as homes knocked, leads and booked appointments quick to scan, across web, tablet and mobile.',
     },
     galleryLabels: ['Platform screens'],
